@@ -21,11 +21,11 @@ defaults:
 
 jobs:
   nix-lint:
-    uses: furedea/reusable-workflows/.github/workflows/nix-lint.yml@ca7c5f2973a899e209bc60767f434aecbc186bc9 # v1.1.0
+    uses: furedea/reusable-workflows/.github/workflows/nix-lint.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
     permissions:
       contents: read
 
-  lint:
+  static-checks:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -37,7 +37,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: furedea/reusable-workflows/.github/actions/nix-setup@2ae953294b9a805d0705657adc1d9d4f1bc1f646 # v1.3.0
+        uses: furedea/reusable-workflows/.github/actions/nix-setup@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
 
       - name: Run ruff check
         run: uv run ruff check
@@ -45,22 +45,14 @@ jobs:
       - name: Run ruff format
         run: uv run ruff format --check
 
-  typecheck:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          persist-credentials: false
-
-      - name: Set up Nix
-        uses: furedea/reusable-workflows/.github/actions/nix-setup@2ae953294b9a805d0705657adc1d9d4f1bc1f646 # v1.3.0
-
       - name: Run ty
         run: uv run ty check
+
+      - name: Run deptry
+        run: uv run --group audit deptry .
+
+      - name: Run vulture
+        run: uv run --group audit vulture
 
   test:
     runs-on: ubuntu-latest
@@ -74,7 +66,9 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: furedea/reusable-workflows/.github/actions/nix-setup@2ae953294b9a805d0705657adc1d9d4f1bc1f646 # v1.3.0
+        uses: furedea/reusable-workflows/.github/actions/nix-setup@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
+        with:
+          save: false
 
       - name: Run tests
         run: uv run pytest --cov
@@ -91,41 +85,37 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: furedea/reusable-workflows/.github/actions/nix-setup@2ae953294b9a805d0705657adc1d9d4f1bc1f646 # v1.3.0
-
-      - name: Run deptry
-        run: uv run --group audit deptry .
-
-      - name: Run vulture
-        run: uv run --group audit vulture
+        uses: furedea/reusable-workflows/.github/actions/nix-setup@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
+        with:
+          save: false
 
       - name: Run uv audit
         run: uv audit --preview-features audit
 
   gha-lint:
-    uses: furedea/reusable-workflows/.github/workflows/gha-lint.yml@ca7c5f2973a899e209bc60767f434aecbc186bc9 # v1.1.0
+    uses: furedea/reusable-workflows/.github/workflows/gha-lint.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
     permissions:
       actions: read
       contents: read
 
   dependency-review:
-    uses: furedea/reusable-workflows/.github/workflows/dependency-review.yml@ca7c5f2973a899e209bc60767f434aecbc186bc9 # v1.1.0
+    uses: furedea/reusable-workflows/.github/workflows/dependency-review.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
     permissions:
       contents: read
 
   nix-check:
-    uses: furedea/reusable-workflows/.github/workflows/nix-check.yml@ca7c5f2973a899e209bc60767f434aecbc186bc9 # v1.1.0
+    uses: furedea/reusable-workflows/.github/workflows/nix-check.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
     permissions:
       contents: read
 
   ast-grep:
-    uses: furedea/reusable-workflows/.github/workflows/ast-grep.yml@c2cf0e83a6048578f02d5dbd8c8154711cdfbc7b # v1.5.0
+    uses: furedea/reusable-workflows/.github/workflows/ast-grep.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
     permissions:
       contents: read
       pull-requests: read
 
   claude-review:
-    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@ca7c5f2973a899e209bc60767f434aecbc186bc9 # v1.1.0
+    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
     permissions:
       contents: read
       pull-requests: write
@@ -133,7 +123,7 @@ jobs:
       claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
   codex-review:
-    uses: furedea/reusable-workflows/.github/workflows/codex-review.yml@ca7c5f2973a899e209bc60767f434aecbc186bc9 # v1.1.0
+    uses: furedea/reusable-workflows/.github/workflows/codex-review.yml@bc856b7f4c07a2277919b5ef5417f6721abf469e # v2.0.0
     permissions: {}
     secrets:
       codex_review_token: ${{ secrets.CODEX_REVIEW_TOKEN }}
@@ -142,8 +132,7 @@ jobs:
     if: always()
     needs:
       - nix-lint
-      - lint
-      - typecheck
+      - static-checks
       - test
       - audit
       - gha-lint
