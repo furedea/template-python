@@ -19,21 +19,12 @@ source_paths = ["src/"]
 [tool.deptry]
 ignore_notebooks = true
 
-[tool.vulture]
-paths = ["src", "tests"]
-min_confidence = 100
-sort_by_size = true
-exclude = [".venv", "build", "dist"]
-
 [tool.uv]
 managed = true
-default-groups = ["lint", "typecheck", "test"]
+default-groups = ["typecheck", "test"]
 exclude-newer = "1 week"
 
 [dependency-groups]
-lint = [
-  "ruff==0.15.11",
-]
 typecheck = [
   "ty==0.0.31",
 ]
@@ -44,9 +35,8 @@ test = [
   "hypothesis==6.170.27",
   "mutmut==3.9.0",
 ]
-audit = [
+depcheck = [
   "deptry==0.25.1",
-  "vulture==2.16",
 ]
 
 [tool.ruff]
