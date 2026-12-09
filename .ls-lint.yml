@@ -10,6 +10,7 @@ ignore:
   - result
   - result-*
   - docs/logs
+  - mutants
   - "**/docs/logs"
 
   - "{.venv,.coverage,.uv-cache,.ruff_cache,.pytest_cache,.ipynb_checkpoints,__pycache__,node_modules,target}"
