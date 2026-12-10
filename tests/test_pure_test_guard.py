@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from conftest import MUTMUT_VARIABLE
+
 
 # Nested pytest sessions change the working directory and import paths, so these tests are stateful themselves.
 pytestmark = pytest.mark.stateful
@@ -52,8 +54,9 @@ def test_body(tmp_path):
 
 
 @pytest.fixture
-def guarded(pytester: pytest.Pytester) -> pytest.Pytester:
-    """A scratch project that uses this project's own conftest and guard."""
+def guarded(pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch) -> pytest.Pytester:
+    """A scratch project that uses this project's own conftest and guard, with the CPU budget mutmut lifts restored."""
+    monkeypatch.delenv(MUTMUT_VARIABLE, raising=False)
     pytester.syspathinsert(TESTS_DIRECTORY)
     pytester.makeconftest((TESTS_DIRECTORY / "conftest.py").read_text())
     pytester.makeini("[pytest]\nmarkers =\n    stateful: declares a stateful test\n")
