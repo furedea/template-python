@@ -1,0 +1,18 @@
+name: Mutation testing
+
+on:
+  schedule:
+    - cron: "0 18 * * 0" # weekly
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  mutation-full:
+    uses: furedea/reusable-workflows/.github/workflows/mutation-full.yml@7a0640c2f6ebee3b189bb4c5c4ec6a6b8aaa567a # v3.1.0
+    permissions:
+      contents: read
+      issues: write
+    with:
+      language: python
+      command-prefix: nix develop --command uv run --locked
