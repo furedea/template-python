@@ -9,5 +9,7 @@ hooks = [
   # ty and deptry read the installed dependencies, so they run through uv instead of treefmt.
   { id = "ty", name = "ty", entry = "uv run ty check", language = "system", pass_filenames = false, always_run = true, stages = ["pre-commit"] },
   { id = "deptry", name = "deptry", entry = "uv run --group depcheck deptry .", language = "system", pass_filenames = false, always_run = true, stages = ["pre-commit"] },
+  # Only the pure tests run at commit time; CI runs every test (see README).
+  { id = "pytest-pure", name = "pytest (pure tests)", entry = "uv run pytest -m 'not stateful' -q", language = "system", pass_filenames = false, always_run = true, stages = ["pre-commit"] },
   { id = "commitlint", name = "commitlint", entry = "commitlint --edit", language = "system", stages = ["commit-msg"] },
 ]
