@@ -75,6 +75,32 @@ jobs:
       - name: Run tests
         run: uv run pytest --cov
 
+      - name: Report import time
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          modules=()
+          for path in src/*.py src/*/__init__.py; do
+            name=${path#src/}
+            name=${name%%/*}
+            name=${name%.py}
+            if [[ $name != __init__ ]]; then
+              modules+=("$name")
+            fi
+          done
+          {
+            echo "### Import time (python -X importtime)"
+            if ((${#modules[@]} == 0)); then
+              echo "No importable module under src/."
+            else
+              log=$RUNNER_TEMP/importtime.log
+              PYTHONPATH=src uv run python -X importtime -c "import $(IFS=,; echo "${modules[*]}")" 2> "$log"
+              echo '```'
+              grep -E "self \[us\]|\| ($(IFS='|'; echo "${modules[*]}"))$" "$log"
+              echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
