@@ -12,7 +12,7 @@ packages = ["src"]
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
-addopts = ["--strict-markers"]
+addopts = ["--strict-markers", "--durations=10"]
 markers = [
   "stateful: starts a process, uses the network, or writes outside a temporary directory; an unmarked test is pure",
 ]
