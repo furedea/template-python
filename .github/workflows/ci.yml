@@ -118,7 +118,7 @@ jobs:
           save: false
 
       - name: Run uv audit
-        run: uv audit --preview-features audit
+        run: uv audit --preview-features audit-command
 
   gha-audit:
     uses: furedea/reusable-workflows/.github/workflows/gha-audit.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
