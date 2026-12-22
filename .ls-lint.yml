@@ -4,6 +4,10 @@ ls:
   .py: regex:[a-z0-9]*([._][a-z0-9]+)* | regex:__[a-z0-9]+__
   .*: regex:[a-z0-9]*([._][a-z0-9]+)*
 
+  .github:
+    workflows:
+      .yml: regex:[a-z0-9]+(-[a-z0-9]+)*
+
 ignore:
   - .git
   - .direnv
