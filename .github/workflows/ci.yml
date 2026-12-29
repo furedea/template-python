@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: furedea/reusable-workflows/.github/actions/nix-setup@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+        uses: furedea/reusable-workflows/.github/actions/nix-setup@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
 
       - name: Run ty
         run: uv run ty check
@@ -49,7 +49,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: furedea/reusable-workflows/.github/actions/nix-setup@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+        uses: furedea/reusable-workflows/.github/actions/nix-setup@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
         with:
           save: false
 
@@ -68,7 +68,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: furedea/reusable-workflows/.github/actions/nix-setup@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+        uses: furedea/reusable-workflows/.github/actions/nix-setup@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
         with:
           save: false
 
@@ -113,7 +113,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Nix
-        uses: furedea/reusable-workflows/.github/actions/nix-setup@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+        uses: furedea/reusable-workflows/.github/actions/nix-setup@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
         with:
           save: false
 
@@ -121,29 +121,29 @@ jobs:
         run: uv audit --preview-features audit-command
 
   gha-audit:
-    uses: furedea/reusable-workflows/.github/workflows/gha-audit.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/gha-audit.yml@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
     permissions:
       actions: read
       contents: read
 
   dependency-review:
-    uses: furedea/reusable-workflows/.github/workflows/dependency-review.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/dependency-review.yml@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
     permissions:
       contents: read
 
   nix-check:
-    uses: furedea/reusable-workflows/.github/workflows/nix-check.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/nix-check.yml@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
     permissions:
       contents: read
 
   ast-grep:
-    uses: furedea/reusable-workflows/.github/workflows/ast-grep.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/ast-grep.yml@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
     permissions:
       contents: read
       pull-requests: read
 
   claude-review:
-    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@1e94528e2b9e736093c9abcc3cafa8c74f669321 # v3.3.0
+    uses: furedea/reusable-workflows/.github/workflows/claude-review.yml@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
     permissions:
       contents: read
       pull-requests: write
@@ -151,14 +151,14 @@ jobs:
       claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
 
   codex-review:
-    uses: furedea/reusable-workflows/.github/workflows/codex-review.yml@d7f40c69bf95cfe3de9bece6cf244ccdd292b448 # v3.0.0
+    uses: furedea/reusable-workflows/.github/workflows/codex-review.yml@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
     permissions: {}
     secrets:
       codex_review_token: ${{ secrets.CODEX_REVIEW_TOKEN }}
 
   # Advisory: posts the surviving mutants of the changed files as a comment and is not in all-green.
   mutation-diff:
-    uses: furedea/reusable-workflows/.github/workflows/mutation-diff.yml@7a0640c2f6ebee3b189bb4c5c4ec6a6b8aaa567a # v3.1.0
+    uses: furedea/reusable-workflows/.github/workflows/mutation-diff.yml@1b76cbe64f875c99b985cadc0b5845e0865d90b9 # v5.0.0
     permissions:
       contents: read
       pull-requests: write
